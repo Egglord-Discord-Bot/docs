@@ -1,11 +1,141 @@
-.features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
+.services {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
 }
 
-.featureSvg {
-  height: 200px;
-  width: 200px;
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.sectionEyebrow,
+.serviceCategory {
+  color: var(--ifm-color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.sectionEyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  letter-spacing: -0.05em;
+}
+
+.sectionHeading > p {
+  max-width: 370px;
+  margin: 0 0 0.15rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.65;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.serviceCard {
+  display: flex;
+  min-height: 225px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.9rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 87, 76, 0.58);
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.serviceCard:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.serviceCategory {
+  margin-bottom: 1.15rem;
+}
+
+.serviceCard h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.22rem;
+  letter-spacing: -0.025em;
+}
+
+.serviceCard p {
+  margin: 0 0 1.3rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  color: var(--ifm-color-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.cardLink span {
+  transition: transform 160ms ease;
+}
+
+.serviceCard:hover .cardLink span {
+  transform: translateX(3px);
+}
+
+@media screen and (max-width: 996px) {
+  .serviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .serviceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .serviceCard {
+    min-height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard,
+  .cardLink span {
+    transition: none;
+  }
+
+  .serviceCard:hover {
+    transform: none;
+  }
 }

@@ -1,70 +1,86 @@
-import clsx from 'clsx';
-import Heading from '@theme/Heading';
 import styles from './styles.module.css';
+import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
+import type { JSX } from 'react';
 
-type FeatureItem = {
+type Service = {
+  category: string;
   title: string;
-  imageURL: string;
-  description: JSX.Element;
+  description: string;
+  to: string;
 };
 
-const FeatureList: FeatureItem[] = [
-  {
-    title: 'Simple and Fast Integration',
-    imageURL: 'img/gears.jpeg',
-    description: (
-      <>
-        Set up your Discord bot, Lavalink, and API server seamlessly. 
-        Our step-by-step guides ensure you can have everything up and running in no time with minimal configuration needed.
-      </>
-    ),
-  },
-  {
-    title: 'Built for Developers',
-    imageURL: 'img/coding.jpg',
-    description: (
-      <>
-        Focus on writing code, not troubleshooting documentation. 
-        We provide clear instructions, example setups, and best practices for every part of the process—helping you get straight to the point.
-      </>
-    ),
-  },
-  {
-    title: 'Modular and Scalable',
-    imageURL: '/img/scalability.jpg',
-    description: (
-      <>
-        Our documentation supports customization and scalability. 
-        Whether you're running a small bot or managing large-scale music streaming, you'll find adaptable solutions that can grow with your project.
-      </>
-    ),
-  },
+const services: Service[] = [
+	{
+		category: 'Discord bot',
+		title: 'Egglord bot',
+		description:
+      'Install and configure Egglord, connect its database, and make the bot your own.',
+		to: '/docs/bot-setup/installation',
+	},
+	{
+		category: 'Developer platform',
+		title: 'API server',
+		description:
+      'Explore the API server and follow the guide to configure a self-hosted setup.',
+		to: '/docs/api-setup/setting-up',
+	},
+	{
+		category: 'Music infrastructure',
+		title: 'Lavalink',
+		description:
+      'Connect to a public Lavalink node or learn how to host your own.',
+		to: '/docs/lavalink-setup/hosting-your-own',
+	},
+	{
+		category: 'Community services',
+		title: 'Auto poster & notifications',
+		description:
+      'Find setup notes for the auto-poster and notification service.',
+		to: '/docs/auto-poster-setup/setting-up',
+	},
+	{
+		category: 'Cloud storage',
+		title: 'Filehost',
+		description:
+      'Set up the cloud storage service, including its backend and frontend.',
+		to: '/docs/filehost-setup/installation',
+	},
 ];
 
-function Feature({title, imageURL, description}: FeatureItem) {
-  return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <img className={styles.featureSvg} role="img" src={imageURL} />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
-      </div>
-    </div>
-  );
+function ServiceCard({ category, title, description, to }: Service): JSX.Element {
+	return (
+		<Link className={styles['serviceCard']} to={to}>
+			<span className={styles['serviceCategory']}>{category}</span>
+			<Heading as="h3">{title}</Heading>
+			<p>{description}</p>
+			<span className={styles['cardLink']}>
+        View guide <span aria-hidden="true">→</span>
+			</span>
+		</Link>
+	);
 }
 
 export default function HomepageFeatures(): JSX.Element {
-  return (
-    <section className={styles.features}>
-      <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+	return (
+		<section className={styles['services']}>
+			<div className="container">
+				<div className={styles['sectionHeading']}>
+					<div>
+						<p className={styles['sectionEyebrow']}>One connected toolkit</p>
+						<Heading as="h2">Explore the ecosystem</Heading>
+					</div>
+					<p>
+            Go straight to the guides for the Egglord products and services you
+            use.
+					</p>
+				</div>
+				<div className={styles['serviceGrid']}>
+					{services.map((service) => (
+						<ServiceCard key={service.title} {...service} />
+					))}
+				</div>
+			</div>
+		</section>
+	);
 }
