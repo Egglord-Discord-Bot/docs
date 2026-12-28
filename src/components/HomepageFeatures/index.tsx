@@ -23,7 +23,7 @@ const services: Service[] = [
 		title: 'API server',
 		description:
       'Explore the API server and follow the guide to configure a self-hosted setup.',
-		to: '/docs/api-setup/setting-up',
+		to: '/docs/api-setup/Installation/backend',
 	},
 	{
 		category: 'Music infrastructure',
