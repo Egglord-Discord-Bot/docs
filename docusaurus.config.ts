@@ -1,19 +1,20 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
+import 'dotenv/config';
 
 const config: Config = {
 	title: 'Egglord Documentation',
 	tagline: 'Build and run the Egglord ecosystem.',
 	favicon: 'img/favicon.ico',
 	// Set the production url of your site here
-	url: 'https://docs.egglord.dev',
+	url: process.env['FRONTEND_URL'] ?? 'http://localhost:3000',
 	// Set the /<baseUrl>/ pathname under which your site is served
 	// For GitHub pages deployment, it is often '/<projectName>/'
 	baseUrl: '/',
 	// GitHub pages deployment config.
 	// If you aren't using GitHub pages, you don't need these.
-	organizationName: 'Egglord',
+	organizationName: process.env['ORGANIZATION_NAME'] ?? 'Docs',
 	projectName: 'docs',
 	onBrokenLinks: 'throw',
 	// Even if you don't use internationalization, you can use this field to set
@@ -151,10 +152,10 @@ const config: Config = {
 		},
 		algolia: {
 			// The application ID provided by Algolia
-			appId: 'W6J7W1XFSM',
+			appId: process.env['ALGOLIA_APPLICATION_ID'] ?? '',
 
 			// Public API key: it is safe to commit it
-			apiKey: 'f30e00cf55b6668303d3456252c87d41',
+			apiKey: process.env['ALGOLIA_API_KEY'] ?? '',
 
 			indexName: 'egglord',
 
